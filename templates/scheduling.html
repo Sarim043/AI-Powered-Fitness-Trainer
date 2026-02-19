@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Gym Schedule Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5e35b1;
+            --secondary-color: #7c4dff;
+            --accent-color: #00e676;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --header-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Main Navigation Header */
+        .main-header {
+            background-color: var(--header-bg);
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            padding: 0;
+            margin: 0;
+        }
+
+        .header {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 18px;
+        }
+
+        .profile-btn {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Page content */
+        .page-content {
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header-content {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .chat-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Chat box styling */
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .user-message {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            margin-left: auto;
+        }
+
+        .assistant-message {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            margin-right: auto;
+        }
+
+        /* Mode toggle styling */
+        .mode-toggle {
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+
+        .form-switch .form-check-input {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .form-check-label {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Input and buttons styling */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 12px 0 0 12px !important;
+        }
+
+        .form-control:focus {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 230, 118, 0.25);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .btn-success:hover {
+            background-color: #00c853;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background-color: #00b0ff;
+            color: var(--text-primary);
+        }
+
+        .btn-info:hover {
+            background-color: #0091ea;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #424242;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #616161;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .btn-warning:hover {
+            background-color: #ffb300;
+            transform: translateY(-2px);
+        }
+
+        /* Action buttons styling */
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Loading indicator styling */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .spinner-border {
+            color: var(--accent-color) !important;
+        }
+
+        /* Alert styling */
+        .alert {
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+
+        .alert-info {
+            background-color: rgba(33, 150, 243, 0.2);
+            color: #64b5f6;
+        }
+
+        .alert-success {
+            background-color: rgba(0, 230, 118, 0.2);
+            color: #69f0ae;
+        }
+
+        .alert-danger {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #ef5350;
+        }
+
+        /* Schedule display styling */
+        .schedule-table {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .schedule-table h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .schedule-card {
+            margin-bottom: 20px;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        .schedule-card .card-header {
+            background-color: rgba(94, 53, 177, 0.2);
+            border-bottom: 2px solid rgba(124, 77, 255, 0.3);
+            font-weight: bold;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 15px;
+        }
+
+        .info-section {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .exercise-details {
+            white-space: pre-line;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* Intensity indicator styling */
+        .intensity-indicator {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .intensity-high {
+            background-color: rgba(244, 67, 54, 0.3);
+            color: #ef5350;
+        }
+
+        .intensity-moderate {
+            background-color: rgba(255, 193, 7, 0.3);
+            color: #ffd54f;
+        }
+
+        .intensity-low {
+            background-color: rgba(76, 175, 80, 0.3);
+            color: #81c784;
+        }
+
+        /* Conversation history styling */
+        .conversation-history {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .slideshow-container .slide {
+            display: none;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .slideshow-container .slide.active {
+            display: block;
+        }
+
+        .slideshow-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .conversation-timestamp {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .conversation-message {
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .conversation-message strong {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-link {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Navigation Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo-small">
+                <span>FitPro</span>
+            </div>
+            <nav class="main-nav">
+
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+
+
+                <a href="{{ url_for('posture_correction') }}" class="nav-link">
+                    <i class="fas fa-walking"></i>
+                    <span>Posture Correction</span>
+                </a>
+                <a href="{{ url_for('workout_tracking') }}" class="nav-link">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Workout Tracking</span>
+                </a>
+                <a href="{{ url_for('attendance') }}" class="nav-link">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <!-- Log Out removed -->
+            </nav>
+            <button class="profile-btn" onclick="openSidebar()">
+                <i class="fas fa-user-circle"></i>
+                Profile
+            </button>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <div class="container chat-container">
+            <!-- Page Header Section -->
+            <h2 class="text-center mb-4">Professional Gym Schedule Assistant</h2>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="updateModeToggle">
+                    <label class="form-check-label" for="updateModeToggle">Update Mode</label>
+                </div>
+                <small class="text-muted">Toggle this switch to update existing schedule instead of creating a new
+                    one</small>
+            </div>
+
+            <div class="info-alert alert alert-info alert-dismissible fade show mb-3" role="alert">
+                Start by describing your fitness goals and availability. I'll create a personalized workout schedule for
+                you.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="chat-box" id="chatBox"></div>
+
+            <!-- Input Section -->
+            <div class="input-group mb-3">
+                <input type="text" id="userInput" class="form-control" placeholder="Type your message...">
+                <button class="btn btn-primary" onclick="sendMessage()" id="sendButton">Send</button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Creating your personalized workout plan...</p>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="finalizeSchedule()" id="finalizeButton">
+                    <i class="fas fa-check-circle"></i> Finalize Schedule
+                </button>
+                <button class="btn btn-info" onclick="downloadSchedule()" id="downloadButton">
+                    <i class="fas fa-download"></i> Download Schedule
+                </button>
+                <button class="btn btn-secondary" onclick="fetchConversations()" id="fetchConversationsButton">
+                    <i class="fas fa-history"></i> View Conversation History
+                </button>
+                <button class="btn btn-warning" onclick="startNewChat()" id="startNewChatButton">
+                    <i class="fas fa-comment"></i> Start New Chat
+                </button>
+            </div>
+
+            <!-- Schedule Display -->
+            <div class="schedule-table" id="scheduleTable">
+                <h3 class="mb-3">Your Personalized Workout Schedule</h3>
+                <div class="row" id="scheduleCards"></div>
+            </div>
+
+            <!-- Conversation History Slideshow -->
+            <div class="conversation-history slideshow-container" id="conversationHistory" style="display: none;">
+                <div class="slideshow-controls">
+                    <button class="btn btn-primary" onclick="prevSlide()">Previous</button>
+                    <button class="btn btn-primary" onclick="nextSlide()">Next</button>
+                </div>
+                <div id="slideshow"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentSchedule = {};
+        let conversations = [];
+        let currentSlideIndex = 0;
+
+        // Utility Functions
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('sendButton').disabled = true;
+            document.getElementById('finalizeButton').disabled = true;
+            document.getElementById('downloadButton').disabled = true;
+            document.getElementById('fetchConversationsButton').disabled = true;
+            document.getElementById('startNewChatButton').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('sendButton').disabled = false;
+            document.getElementById('finalizeButton').disabled = false;
+            document.getElementById('downloadButton').disabled = false;
+            document.getElementById('fetchConversationsButton').disabled = false;
+            document.getElementById('startNewChatButton').disabled = false;
+        }
+
+        function showAlert(message, type = 'danger') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        function getIntensityClass(intensity) {
+            intensity = intensity.toLowerCase();
+            if (intensity.includes('high')) return 'intensity-high';
+            if (intensity.includes('moderate')) return 'intensity-moderate';
+            return 'intensity-low';
+        }
+
+        // Chat Functions
+        async function sendMessage() {
+            const userInput = document.getElementById('userInput').value;
+            if (!userInput) return;
+
+            const updateMode = document.getElementById('updateModeToggle').checked;
+
+            showLoading();
+
+            try {
+                appendMessage('You: ' + userInput);
+                document.getElementById('userInput').value = '';
+
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_input: userInput,
+                        update_mode: updateMode
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    showAlert(data.error);
+                    return;
+                }
+
+                appendMessage('Assistant: ' + data.response);
+
+                if (data.parsed_schedule) {
+                    if (updateMode) {
+                        // In update mode, merge with existing schedule
+                        currentSchedule = { ...currentSchedule, ...data.parsed_schedule };
+                    } else {
+                        // In create mode, replace the entire schedule
+                        currentSchedule = data.parsed_schedule;
+                    }
+                    console.log('Updated schedule:', currentSchedule);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to get response from server');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function appendMessage(message) {
+            const chatBox = document.getElementById('chatBox');
+            const messageDiv = document.createElement('div');
+            messageDiv.textContent = message;
+            messageDiv.style.marginBottom = '10px';
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Schedule Functions
+        async function finalizeSchedule() {
+            if (Object.keys(currentSchedule).length === 0) {
+                showAlert('No schedule data available. Please create a schedule first.');
+                return;
+            }
+
+            const updateMode = document.getElementById('updateModeToggle').checked;
+            showLoading();
+
+            try {
+                const response = await fetch('/finalize_schedule', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        schedule: currentSchedule,
+                        update_mode: updateMode
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    showAlert(data.error);
+                    return;
+                }
+
+                if (data.schedule) {
+                    displayScheduleCards(data.schedule);
+                    showAlert('Schedule finalized successfully!', 'success');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to finalize schedule');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function displayScheduleCards(schedule) {
+            const cardsContainer = document.getElementById('scheduleCards');
+
+            // Clear existing schedule
+            cardsContainer.innerHTML = '';
+
+            for (const [day, details] of Object.entries(schedule)) {
+                const cardCol = document.createElement('div');
+                cardCol.className = 'col-md-6 mb-3';
+
+                const intensityClass = getIntensityClass(details.intensity);
+
+                cardCol.innerHTML = `
+                    <div class="card schedule-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>${day}</span>
+                            <span class="intensity-indicator ${intensityClass}">${details.intensity}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-section">
+                                <div class="info-label">Time:</div>
+                                <div>${details.time}</div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-label">Warm-up:</div>
+                                <div class="exercise-details">${details.warmup}</div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-label">Main Exercises:</div>
+                                <div class="exercise-details">${details.exercises}</div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-label">Cool-down:</div>
+                                <div class="exercise-details">${details.cooldown}</div>
+                            </div>
+                            <div class="info-section">
+                                <div class="info-label">Total Duration:</div>
+                                <div>${details.duration}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                cardsContainer.appendChild(cardCol);
+            }
+
+            document.getElementById('scheduleTable').style.display = 'block';
+        }
+
+        async function downloadSchedule() {
+            try {
+                showLoading();
+                const response = await fetch('/download_schedule');
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Failed to download schedule');
+                }
+
+                // Create a blob from the response
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+
+                // Create a temporary link and click it
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `gym_schedule_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                document.body.appendChild(a);
+                a.click();
+
+                // Cleanup
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                showAlert('Schedule downloaded successfully!', 'success');
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert(error.message || 'Failed to download schedule');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Conversation History Functions
+        async function fetchConversations() {
+            showLoading();
+
+            try {
+                const response = await fetch('/conversations');
+                conversations = await response.json();
+
+                displaySlideshow(conversations);
+                document.getElementById('conversationHistory').style.display = 'block';
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to fetch conversation history');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function displaySlideshow(conversations) {
+            const slideshowContainer = document.getElementById('slideshow');
+            slideshowContainer.innerHTML = '';
+
+            conversations.forEach((conversation, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide' + (index === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <div class="conversation-timestamp">${conversation.timestamp}</div>
+                    <div class="conversation-message">
+                        <strong>You:</strong> ${conversation.user_message}<br>
+                        <strong>Assistant:</strong> ${conversation.bot_response}
+                    </div>
+                `;
+                slideshowContainer.appendChild(slide);
+            });
+
+            currentSlideIndex = 0;
+        }
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slideshow-container .slide');
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % conversations.length;
+            showSlide(currentSlideIndex);
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + conversations.length) % conversations.length;
+            showSlide(currentSlideIndex);
+        }
+
+        function startNewChat() {
+            document.getElementById('chatBox').innerHTML = '';
+            document.getElementById('conversationHistory').style.display = 'none';
+            document.getElementById('scheduleTable').style.display = 'none';
+            conversations = [];
+            currentSchedule = {};
+            currentSlideIndex = 0;
+            showAlert('New chat started!', 'success');
+        }
+
+        // Event Listeners
+        document.getElementById('userInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.getElementById('updateModeToggle').addEventListener('change', function (e) {
+            if (e.target.checked) {
+                showAlert('Update mode enabled. Your changes will update the existing schedule.', 'info');
+            }
+        });
+    </script>
+</body>
+
+</html>

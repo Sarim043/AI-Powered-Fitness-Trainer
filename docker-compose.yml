@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./instance:/app/instance
+    # Uncomment the following line if you are running locally and want to use your webcam
+    # devices:
+    #   - "/dev/video0:/dev/video0"
+    environment:
+      - FLASK_ENV=development
+    restart: always

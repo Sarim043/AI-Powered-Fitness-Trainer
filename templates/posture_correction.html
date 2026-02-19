@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fitness Coach</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5e35b1;
+            --secondary-color: #7c4dff;
+            --accent-color: #00e676;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --red-accent: #ff5252;
+            --green-accent: #00e676;
+            --blue-accent: #448aff;
+            --purple-accent: #d500f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 18px;
+        }
+
+        .profile-btn {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .exercise-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-color);
+        }
+
+        .demo-video {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .exercise-content {
+            padding: 20px;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .exercise-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .pushups-icon,
+        .bicep-icon,
+        .pullups-icon {
+            color: var(--red-accent);
+        }
+
+        .plank-icon {
+            color: var(--green-accent);
+        }
+
+        .squats-icon {
+            color: var(--purple-accent);
+        }
+
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .exercise-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .exercise-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .difficulty-stars {
+            display: flex;
+            align-items: center;
+        }
+
+        .difficulty-label {
+            color: var(--text-secondary);
+            margin-right: 8px;
+        }
+
+        .star-icon {
+            color: #ffd700;
+            margin-right: 2px;
+        }
+
+        .start-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #000;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .red {
+            background-color: var(--red-accent);
+        }
+
+        .red:hover {
+            background-color: #ff1744;
+        }
+
+        .green {
+            background-color: var(--green-accent);
+        }
+
+        .green:hover {
+            background-color: #00c853;
+        }
+
+        .blue {
+            background-color: var(--blue-accent);
+        }
+
+        .blue:hover {
+            background-color: #2979ff;
+        }
+
+        .purple {
+            background-color: var(--purple-accent);
+        }
+
+        .purple:hover {
+            background-color: #aa00ff;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .tracking-header {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tracking-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .tracking-exercise {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .tracking-exercise span {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .stop-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stop-btn:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .stop-btn i {
+            font-size: 16px;
+        }
+
+        .video-feed {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo-small">
+                <span>FitPro</span>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="{{ url_for('workout_tracking') }}" class="nav-link">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Workout Tracking</span>
+                </a>
+                <a href="{{ url_for('attendance') }}" class="nav-link">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="{{ url_for('scheduling') }}" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Scheduling</span>
+                </a>
+                <!-- Log Out removed -->
+            </nav>
+            <button class="profile-btn" onclick="openSidebar()">
+                <i class="fas fa-user-circle"></i>
+                Profile
+            </button>
+        </div>
+    </header>
+    <div class="container">
+        <div class="page-header">
+            <h1>AI Fitness Coach</h1>
+            <p>Intelligent workout tracking with real-time form analysis and personalized feedback</p>
+        </div>
+
+        <div class="exercises-grid">
+            <!-- Pushups Card -->
+            <div class="exercise-card">
+                <iframe class="demo-video" src="https://www.youtube.com/embed/mECzqUIDWfU" title="Push-ups Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <div class="exercise-content">
+                    <div class="exercise-header">
+                        <i class="fas fa-dumbbell exercise-icon pushups-icon"></i>
+                        <h3 class="exercise-title">Pushups</h3>
+                    </div>
+                    <p class="exercise-description">Full upper body workout targeting chest, shoulders, and triceps with
+                        precise form tracking</p>
+                    <div class="exercise-footer">
+                        <div class="difficulty-stars">
+                            <span class="difficulty-label">Difficulty:</span>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <button onclick="startExercise('Push-ups')" class="start-btn red">Start Exercise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plank Card -->
+            <div class="exercise-card">
+                <iframe class="demo-video" src="https://www.youtube.com/embed/pvIjsG5Svck" title="Plank Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <div class="exercise-content">
+                    <div class="exercise-header">
+                        <i class="fas fa-running exercise-icon plank-icon"></i>
+                        <h3 class="exercise-title">Plank</h3>
+                    </div>
+                    <p class="exercise-description">Core strengthening exercise focusing on stability, endurance, and
+                        full-body tension</p>
+                    <div class="exercise-footer">
+                        <div class="difficulty-stars">
+                            <span class="difficulty-label">Difficulty:</span>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <button onclick="startExercise('Plank')" class="start-btn green">Start Exercise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Squats Card -->
+            <div class="exercise-card">
+                <iframe class="demo-video" src="https://www.youtube.com/embed/hgFxm5KIF7M" title="Squats Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <div class="exercise-content">
+                    <div class="exercise-header">
+                        <i class="fas fa-running exercise-icon squats-icon"></i>
+                        <h3 class="exercise-title">Squats</h3>
+                    </div>
+                    <p class="exercise-description">Lower body powerhouse exercise targeting quads, hamstrings, and
+                        glutes with precise depth tracking</p>
+                    <div class="exercise-footer">
+                        <div class="difficulty-stars">
+                            <span class="difficulty-label">Difficulty:</span>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <button onclick="startExercise('Squats')" class="start-btn purple">Start Exercise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bicep Curls Card -->
+            <div class="exercise-card">
+                <iframe class="demo-video" src="https://www.youtube.com/embed/scZFlj11eck" title="Biceps Curls Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <div class="exercise-content">
+                    <div class="exercise-header">
+                        <i class="fas fa-dumbbell exercise-icon bicep-icon"></i>
+                        <h3 class="exercise-title">Bicep Curls</h3>
+                    </div>
+                    <p class="exercise-description">Targeted arm exercise focusing on bicep muscle development with
+                        controlled movement tracking</p>
+                    <div class="exercise-footer">
+                        <div class="difficulty-stars">
+                            <span class="difficulty-label">Difficulty:</span>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <button onclick="startExercise('Biceps Curl')" class="start-btn red">Start Exercise</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pull Ups Card -->
+            <div class="exercise-card">
+                <iframe class="demo-video" src="https://www.youtube.com/embed/dAScZVF5o9k" title="Pull Ups Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                <div class="exercise-content">
+                    <div class="exercise-header">
+                        <i class="fas fa-dumbbell exercise-icon pullups-icon"></i>
+                        <h3 class="exercise-title">Pull Ups</h3>
+                    </div>
+                    <p class="exercise-description">Advanced upper body exercise targeting back, biceps, and overall
+                        upper body strength</p>
+                    <div class="exercise-footer">
+                        <div class="difficulty-stars">
+                            <span class="difficulty-label">Difficulty:</span>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="fas fa-star star-icon"></i>
+                            <i class="far fa-star star-icon"></i>
+                        </div>
+                        <button onclick="startExercise('Pull-ups')" class="start-btn blue">Start Exercise</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container hidden" id="video-tracking-container">
+            <div class="tracking-header">
+                <h2 class="tracking-title">Exercise Tracking</h2>
+                <p class="tracking-exercise">Performing: <span id="current-exercise-display">None</span></p>
+                <button onclick="stopExercise()" class="stop-btn">
+                    <i class="fas fa-stop-circle"></i>
+                    Stop Tracking
+                </button>
+            </div>
+            <img src="#" alt="Video Feed" class="video-feed" id="video-feed">
+        </div>
+    </div>
+
+    <script>
+        function startExercise(exercise) {
+            // Show video tracking container
+            document.getElementById('video-tracking-container').classList.remove('hidden');
+            document.getElementById('current-exercise-display').textContent = exercise;
+            document.getElementById('video-feed').src = "{{ url_for('video_feed') }}";
+
+            // Send exercise selection to backend
+            fetch('/set_exercise', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ exercise: exercise })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Exercise started:', data);
+                })
+                .catch(error => console.error('Error:', error));
+            // Simple but effective approach: scroll to bottom of page
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.body.scrollHeight, // This scrolls to the very bottom of the page
+                    behavior: 'smooth'
+                });
+            }, 300);
+
+
+
+        }
+
+        function stopExercise() {
+            // Hide video tracking container
+            document.getElementById('video-tracking-container').classList.add('hidden');
+            document.getElementById('current-exercise-display').textContent = 'None';
+            document.getElementById('video-feed').src = "";
+
+            // Reset counter in backend
+            fetch('/reset_counter', {
+                method: 'POST'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Exercise stopped:', data);
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System - FitPro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5e35b1;
+            --secondary-color: #7c4dff;
+            --accent-color: #00e676;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            font-size: 18px;
+        }
+
+        .profile-btn {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .profile-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #00c853;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav button {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-nav button:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .calendar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .calendar-container {
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .calendar-table th {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .calendar-table td {
+            height: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            vertical-align: top;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-table td:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .day-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background-color: rgba(0, 230, 118, 0.2);
+        }
+
+        .highlight .day-number {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .active-session {
+            border: 2px solid var(--accent-color);
+        }
+
+        .sessions-count {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        .records-section {
+            margin-top: 40px;
+        }
+
+        .records-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .records-table-container {
+            overflow-x: auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .records-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .records-table th {
+            background-color: var(--primary-color);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .records-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .records-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 320px;
+            height: 100%;
+            background: var(--card-bg);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close-btn {
+            background: none;
+            color: var(--text-primary);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .profile-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .profile-form label i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .profile-form input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.2);
+        }
+
+        .save-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover {
+            background-color: #00c853;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+
+            .profile-btn {
+                margin-top: 10px;
+            }
+
+            .title-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .title-section .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .calendar-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .calendar-nav button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .calendar-title {
+                order: -1;
+            }
+
+            .calendar-table td {
+                height: 80px;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo-small">
+                <span>FitPro</span>
+            </div>
+            <nav class="main-nav">
+
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="{{ url_for('posture_correction') }}" class="nav-link">
+                    <i class="fas fa-walking"></i>
+                    <span>Posture Correction</span>
+                </a>
+                <a href="{{ url_for('workout_tracking') }}" class="nav-link">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Workout Tracking</span>
+                </a>
+
+
+
+
+                <a href="{{ url_for('scheduling') }}" class="nav-link">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Scheduling</span>
+                </a>
+                <!-- Log Out removed -->
+            </nav>
+            <button class="profile-btn" onclick="openSidebar()">
+                <i class="fas fa-user-circle"></i>
+                Profile
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="card">
+            <div class="title-section">
+                <h1><i class="fas fa-calendar-check"></i> Attendance System</h1>
+                <button id="markAttendance" class="action-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    Mark Attendance
+                </button>
+            </div>
+
+            <!-- Month Navigation -->
+            <div class="calendar-nav">
+                <button id="prevMonth">
+                    <i class="fas fa-chevron-left"></i>
+                    Previous Month
+                </button>
+                <h2 id="currentMonth" class="calendar-title">Month Year</h2>
+                <button id="nextMonth">
+                    <i class="fas fa-chevron-right"></i>
+                    Next Month
+                </button>
+            </div>
+
+            <!-- Calendar View -->
+            <div class="calendar-container">
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Sun</th>
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            <th>Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendarBody">
+                        <!-- Calendar will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Attendance Records -->
+            <div class="records-section">
+                <h3 class="records-title"><i class="fas fa-history"></i> Attendance Records</h3>
+                <div class="records-table-container">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Login Time</th>
+                                <th>Logout Time</th>
+                                <th>Duration</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <!-- Attendance data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="mySidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Profile Settings</h3>
+            <button class="close-btn" onclick="closeSidebar()">×</button>
+        </div>
+        <form class="profile-form">
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i>
+                    Fullname:
+                </label>
+                <input type="text" id="name" name="name">
+            </div>
+
+            <div class="form-group">
+                <label for="weight">
+                    <i class="fas fa-weight"></i>
+                    Weight (kg):
+                </label>
+                <input type="number" id="weight" name="weight">
+            </div>
+
+            <div class="form-group">
+                <label for="height">
+                    <i class="fas fa-ruler-vertical"></i>
+                    Height (cm):
+                </label>
+                <input type="number" id="height" name="height" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="waist">
+                    <i class="fas fa-ruler-horizontal"></i>
+                    Waist (cm):
+                </label>
+                <input type="number" id="waist" name="waist">
+            </div>
+
+            <div class="form-group">
+                <label for="age">
+                    <i class="fas fa-birthday-cake"></i>
+                    Age:
+                </label>
+                <input type="number" id="age" name="age">
+            </div>
+
+            <button type="submit" class="save-btn">
+                <i class="fas fa-save"></i>
+                Save Changes
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let currentMonth = new Date().getMonth() + 1;
+        let currentYear = new Date().getFullYear();
+        let activeSessionId = null;
+
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        function loadAttendanceData() {
+            fetch(`/get_attendance?month=${currentMonth}&year=${currentYear}`)
+                .then(response => response.json())
+                .then(data => {
+                    updateCalendar(data.calendar, data.attendance);
+                    updateAttendanceTable(data.attendance);
+                    document.getElementById('currentMonth').textContent =
+                        `${monthNames[currentMonth - 1]} ${currentYear}`;
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function updateCalendar(calendar, attendance) {
+            const calendarBody = document.getElementById('calendarBody');
+            calendarBody.innerHTML = '';
+
+            calendar.forEach(week => {
+                const row = document.createElement('tr');
+                week.forEach(day => {
+                    const cell = document.createElement('td');
+
+                    if (day !== 0) {
+                        const dateStr = `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                        cell.innerHTML = `<div class="day-number">${day}</div>`;
+
+                        if (attendance[dateStr]) {
+                            cell.classList.add('highlight');
+                            cell.innerHTML += `<div class="sessions-count">Sessions: ${attendance[dateStr].length}</div>`;
+
+                            attendance[dateStr].forEach(session => {
+                                if (!session.logout_time) {
+                                    cell.classList.add('active-session');
+                                }
+                            });
+                        }
+                    }
+                    row.appendChild(cell);
+                });
+                calendarBody.appendChild(row);
+            });
+        }
+
+        function updateAttendanceTable(attendance) {
+            const tableBody = document.getElementById('attendanceTable');
+            tableBody.innerHTML = '';
+
+            Object.entries(attendance).forEach(([date, sessions]) => {
+                sessions.forEach(session => {
+                    const row = document.createElement('tr');
+                    const logoutCell = session.logout_time === 'Not logged out'
+                        ? `<button onclick="markLogout('${session.session_id}')"
+                            class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                          </button>`
+                        : session.logout_time;
+
+                    row.innerHTML = `
+                        <td>${date}</td>
+                        <td>${session.login_time}</td>
+                        <td>${logoutCell}</td>
+                        <td>${session.duration}</td>
+                        <td></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            });
+
+            // If there's no data, display a message
+            if (tableBody.innerHTML === '') {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="5" style="text-align: center; padding: 20px;">
+                        No attendance records found for this month.
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+        }
+
+        function markLogout(sessionId) {
+            fetch('/mark_logout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ session_id: sessionId })
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    alert(data.message);
+                    loadAttendanceData();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error marking logout. Please try again.');
+                });
+        }
+
+        document.getElementById('markAttendance').addEventListener('click', () => {
+            fetch('/mark_attendance', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    alert(data.message);
+                    activeSessionId = data.session_id;
+                    loadAttendanceData();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error marking attendance. Please try again.');
+                });
+        });
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 1) {
+                currentMonth = 12;
+                currentYear--;
+            }
+            loadAttendanceData();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 12) {
+                currentMonth = 1;
+                currentYear++;
+            }
+            loadAttendanceData();
+        });
+
+        function openSidebar() {
+            document.getElementById("mySidebar").classList.add("open");
+        }
+
+        function closeSidebar() {
+            document.getElementById("mySidebar").classList.remove("open");
+        }
+
+        // Load attendance data when page loads
+        document.addEventListener('DOMContentLoaded', loadAttendanceData);
+    </script>
+</body>
+
+</html>
